@@ -11,7 +11,7 @@ class DashboardScreen extends StatelessWidget {
   final double todayExpenses=4200;
 
   // Hourly sales data for the bar chart
-  final List > hourlySales=const[
+  final List hourlySales = const [
   {'hour': '10AM', 'amount': 1200},
   {'hour': '12PM', 'amount': 2800},
   {'hour': '2PM', 'amount': 3500},
@@ -20,7 +20,7 @@ class DashboardScreen extends StatelessWidget {
   ];
 
   // Top selling items for the right-side panel
-  final List > topItems=const[
+  final List topItems = const [
   {'name': 'Masala Chai', 'sold': 45},
   {'name': 'Vada Pav', 'sold': 38},
   {'name': 'Cold Coffee', 'sold': 22},
