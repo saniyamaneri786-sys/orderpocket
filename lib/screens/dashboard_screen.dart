@@ -35,7 +35,7 @@ class DashboardScreen extends StatelessWidget {
   return Scaffold(
     appBar:AppBar(
       title:Text('OrderPocket•$userName'),
-      backgroundColor:Colors.blue,
+      backgroundColor:Colors.purple,
       foregroundColor:Colors.white,
       actions:[
         IconButton(
@@ -68,7 +68,7 @@ class DashboardScreen extends StatelessWidget {
                 child:_buildSummaryCard(
                   title:"Today's Sale",
                   amount:'₹${todaySales.toStringAsFixed(0)}',
-                  color:Colors.blue,
+                  color:Colors.purple,
                   icon:Icons.trending_up,
                 ),
               ),
@@ -77,7 +77,7 @@ class DashboardScreen extends StatelessWidget {
                 child:_buildSummaryCard(
                   title:'Expenses',
                   amount:'₹${todayExpenses.toStringAsFixed(0)}',
-                  color:Colors.orange,
+                  color:Colors.red,
                   icon:Icons.money_off,
                 ),
               ),
@@ -102,7 +102,7 @@ class DashboardScreen extends StatelessWidget {
             Expanded(
               flex:3,
               child:Card(
-                elevation: 2,
+                elevation: 5,
                 child:Padding(
                   padding:const EdgeInsets.all(12.0),
                   child:Column(
@@ -136,7 +136,7 @@ class DashboardScreen extends StatelessWidget {
                                   width:22,
                                   height:barHeight,
                                   decoration:BoxDecoration(
-                                    color:Colors.blue,
+                                    color:Colors.purple,
                                     borderRadius:BorderRadius.circular(4),
                                   ),
                                 ),
@@ -161,7 +161,7 @@ class DashboardScreen extends StatelessWidget {
             Expanded(
               flex:2,
               child:Card(
-                elevation:2,
+                elevation:5,
                 child: Padding(
                   padding:const EdgeInsets.all(12.0),
                   child:Column(
@@ -194,7 +194,7 @@ class DashboardScreen extends StatelessWidget {
                                 '${item['sold']}',
                                 style:const TextStyle(
                                   fontWeight:FontWeight.bold,
-                                  color:Colors.blue,
+                                  color:Colors.purple,
                                 ),
                               ),
                             ],
@@ -232,7 +232,7 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height:8),
             Text(
               title,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
+              style: const TextStyle(fontSize:12, color: Colors.grey),
             ),
             const SizedBox(height:4),
             Text(

@@ -91,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.storefront, size: 75, color: Colors.blue),
+                  const Icon(Icons.storefront, size: 75, color: Colors.purple),
                   const SizedBox(height: 12),
                   const Text(
                     'OrderPocket',
@@ -121,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null; // Returning null means "no error"
                     },
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height:16),
 
                   // Password Field
                   TextFormField(
@@ -161,7 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ElevatedButton(
                     onPressed: _handleLogin,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
+                      backgroundColor: Colors.purple,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
