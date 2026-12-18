@@ -20,7 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // 3. State Variable: Controls whether the password is hidden (••••)
   bool _obscurePassword = true;
 
-  // 4. Temporary mock users (We will replace this with Hive & MySQL later)
+  // 4. Temporary mock users
   final Map<String, Map<String, String>> _mockUsers = {
     'owner': {'password': '123456', 'role': 'Owner', 'name': 'Shop Owner'},
     'staff': {'password': '123456', 'role': 'Staff', 'name': 'Billing Staff'},
@@ -35,13 +35,13 @@ class _LoginScreenState extends State<LoginScreen> {
     String username = _usernameController.text.trim().toLowerCase();
     String password = _passwordController.text.trim();
 
-    // Step B: AUTHENTICATION (Verify username and password)
+    AUTHENTICATION (Verify username and password)
     if (_mockUsers.containsKey(username) &&
         _mockUsers[username]!['password'] == password) {
       String role = _mockUsers[username]!['role']!;
       String displayName = _mockUsers[username]!['name']!;
 
-      // Step C: AUTHORIZATION (Route based on role)
+      AUTHORIZATION (Route based on role)
       if (role == 'Owner') {
         Navigator.pushReplacement(
           context,
@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       }
     } else {
-      // Login failed: Show an error message at the bottom
+      // Login failed
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Invalid login. Try owner/123456 or staff/123456'),
@@ -70,7 +70,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    // Free up memory when this screen is destroyed
     _usernameController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -80,7 +79,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        // SingleChildScrollView prevents yellow/black overflow errors when the phone keyboard pops up
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
           child: ConstrainedBox(
@@ -118,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your username';
                       }
-                      return null; // Returning null means "no error"
+                      return null;
                     },
                   ),
                   const SizedBox(height:16),
